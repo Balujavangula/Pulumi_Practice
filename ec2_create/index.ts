@@ -6,8 +6,8 @@ import * as awsx from "@pulumi/awsx";
 const securityGroup = new aws.ec2.SecurityGroup("web-sg", {
     description: "Allow SSH and HTTP access",
     ingress: [
-        { protocol: "tcp", fromPort: 22, toPort: 22, cidrBlocks: ["0.0.0.0/0"] },
-        { protocol: "tcp", fromPort: 80, toPort: 80, cidrBlocks: ["0.0.0.0/0"] },
+        { protocol: "tcp", fromPort: 22, toPort: 22, cidrBlocks: ["192.168.0.0/24"] },
+        { protocol: "tcp", fromPort: 80, toPort: 80, cidrBlocks: ["192.168.1.0/24"] },
     ],
     egress: [
         { protocol: "-1", fromPort: 0, toPort: 0, cidrBlocks: ["0.0.0.0/0"] },
